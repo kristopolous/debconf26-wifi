@@ -253,16 +253,29 @@ fun HotelWiFiApp(
         }
 
         if (overallSuccess == true) {
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(12.dp))
+            Button(
+                onClick = { performAuth() },
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.height(48.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Check again")
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             Button(
                 onClick = {
-                    val intent = Intent(Intent.ACTION_MAIN).apply {
-                        addCategory(Intent.CATEGORY_HOME)
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                    }
-                    context.startActivity(intent)
+                    (context as? ComponentActivity)?.finishAndRemoveTask()
                 },
                 shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF888888)
+                ),
                 modifier = Modifier.height(48.dp)
             ) {
                 Text("Exit")
