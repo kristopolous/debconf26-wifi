@@ -74,23 +74,41 @@ class NetworkManager(private val context: Context) {
             onStep(step)
         }
 
-        emit(Step("Check connectivity", "GET https://example.com"))
-        try {
-            val checkRequest = Request.Builder()
-                .url("https://example.com")
-                .header("User-Agent", "Mozilla/5.0")
-                .build()
-            val checkResponse = client.newCall(checkRequest).execute()
-            val checkCode = checkResponse.code
-            checkResponse.close()
+        val noRedirectClient = client.newBuilder()
+            .followRedirects(false)
+            .build()
 
-            if (checkCode == 200) {
-                emit(Step("Check connectivity", "HTTP $checkCode - already connected", true))
-                return@withContext AuthResult(true, "Already connected!", steps)
+        for (portalUrl in PORTAL_URLS) {
+            emit(Step("Check connectivity", "GET $portalUrl"))
+            try {
+                val checkRequest = Request.Builder()
+                    .url(portalUrl)
+                    .header("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36")
+                    .build()
+                val checkResponse = noRedirectClient.newCall(checkRequest).execute()
+                val checkCode = checkResponse.code
+                val checkBody = checkResponse.body?.string() ?: ""
+                checkResponse.close()
+
+                if (checkCode in listOf(301, 302)) {
+                    val location = checkResponse.header("Location") ?: ""
+                    if (location.contains("/status")) {
+                        emit(Step("Check connectivity", "Redirected to /status — already connected", true))
+                        return@withContext AuthResult(true, "Already connected!", steps)
+                    }
+                }
+
+                if (checkCode == 200 && !checkBody.contains("hexMD5")) {
+                    emit(Step("Check connectivity", "HTTP $checkCode, no login form — already connected", true))
+                    return@withContext AuthResult(true, "Already connected!", steps)
+                }
+
+                emit(Step("Check connectivity", "HTTP $checkCode (need auth)", true))
+                break
+            } catch (e: Exception) {
+                emit(Step("Check connectivity", "Failed: ${e.message} (need auth)", true))
+                continue
             }
-            emit(Step("Check connectivity", "HTTP $checkCode (need auth)", true))
-        } catch (e: Exception) {
-            emit(Step("Check connectivity", "Failed: ${e.message} (need auth)", true))
         }
 
         var lastError: Exception? = null

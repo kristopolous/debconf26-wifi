@@ -8,9 +8,9 @@ Result: No more typing that silly password in.
 
 ## How the Android app works
 
-1. Checks if you're already online (HTTPS GET to example.com)
-2. If not, fetches the login page from `http://172.30.0.1/login`
-3. Extracts the per-session salt from the `hexMD5()` call in the page JavaScript
+1. Hits the captive portal at `http://172.30.0.1/login`
+2. If redirected to `/status`, you're already online — done
+3. Otherwise, fetches the login page and extracts the per-session salt from the `hexMD5()` call
 4. Computes `MD5("-" + password + salt)` to produce the hashed password
 5. POSTs the login form with `username=invitados` and the computed hash
 6. Reports success or failure with a detailed step-by-step log
