@@ -13,7 +13,33 @@ An Android app that auto-authenticates to the Hotel UNL ATE captive portal at De
 5. POSTs the login form with `username=invitados` and the computed hash
 6. Reports success or failure with a detailed step-by-step log
 
-## Building
+## Quick start (pre-built APK)
+
+A signed release APK is included in the repo:
+
+```
+wget https://raw.githubusercontent.com/kristopolous/debconf26-wifi/main/app-release.apk
+```
+
+Or clone and grab it locally:
+
+```
+git clone https://github.com/kristopolous/debconf26-wifi.git
+# APK is at: app-release.apk
+```
+
+Sideload it onto your phone (enable "Install unknown apps" for your file manager or browser).
+
+## Shell script (laptops)
+
+`debconf26-hotelwifi.sh` is a standalone Bash version for laptops/desktops. Run it in a terminal on the hotel network and it will authenticate through the same captive portal:
+
+```
+chmod +x debconf26-hotelwifi.sh
+./debconf26-hotelwifi.sh
+```
+
+## Building from source
 
 Open in Android Studio and build normally.
 
