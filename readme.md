@@ -2,7 +2,7 @@
 This is two things: 
 
  * An Android app that auto-authenticates to the Hotel UNL ATE captive portal at DebConf 2026. The portal uses a dynamic per-session salt in a JavaScript MD5 hash.
- * A shell script for your laptop.
+ * A shell script for your laptop that does the same thing with nodejs and curl.
 
 Result: No more typing that silly password in.
 
