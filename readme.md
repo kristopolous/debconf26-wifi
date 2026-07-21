@@ -51,7 +51,7 @@ Open in Android Studio and build normally.
 ## Requirements
 
 - Android 10+ (API 29)
-- No special permissions needed (no camera, no location, no network settings)
+- No special permissions needed 
 
 ## License
 
