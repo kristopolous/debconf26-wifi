@@ -1,10 +1,12 @@
 # DebConf26 Hotel WiFi
+This is two things: 
 
-Recklessly vibe coded in about an hour.
+ * An Android app that auto-authenticates to the Hotel UNL ATE captive portal at DebConf 2026. The portal uses a dynamic per-session salt in a JavaScript MD5 hash.
+ * A shell script for your laptop.
 
-An Android app that auto-authenticates to the Hotel UNL ATE captive portal at DebConf 2026. Standard QR codes don't work because the portal uses a dynamic per-session salt in a JavaScript MD5 hash — this app handles that automatically.
+Result: No more typing that silly password in.
 
-## How it works
+## How the Android app works
 
 1. Checks if you're already online (HTTPS GET to example.com)
 2. If not, fetches the login page from `http://172.30.0.1/login`
@@ -28,7 +30,7 @@ git clone https://github.com/kristopolous/debconf26-wifi.git
 # APK is at: app-release.apk
 ```
 
-Sideload it onto your phone (enable "Install unknown apps" for your file manager or browser).
+Sideload it onto your android phone (enable "Install unknown apps" for your file manager or browser). You can also `adb push` it.
 
 ## Shell script (laptops)
 
