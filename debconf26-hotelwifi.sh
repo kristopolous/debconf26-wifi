@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -euo pipefail
+
 hash=$(nodejs << ENDL
 /*
  * A JavaScript implementation of the RSA Data Security, Inc. MD5 Message
@@ -223,6 +225,5 @@ $(curl -s unlate.hotel/login | grep document.sendin.password.value | sed s'/docu
 ENDL
 )
 
-
+set -x
 curl -sX POST 'http://unlate.hotel/login' --data-raw 'username=invitados&password='$hash'&dst=http%3A%2F%2Fexample.com%2F&popup=true' > /dev/null
-echo 'http://unlate.hotel/login?username=invitados&password='$hash'&dst=http%3A%2F%2Fexample.com%2F&popup=true'
